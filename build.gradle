@@ -17,11 +17,17 @@ dependencies {
   if (project.gradle.startParameter.taskNames.first().contains("shadow")) {
     implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:8.5.75'
   }
+  testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+}
+
+test {
+  useJUnitPlatform()
 }
 
 gretty {
   contextPath = 'app'
   servletContainer = 'tomcat85'
+  httpPort = 8080
 }
 
 sourceSets {
@@ -31,6 +37,11 @@ sourceSets {
       if (!project.gradle.startParameter.taskNames.first().contains("shadow")) {
         exclude '**/launch/**'
       }
+    }
+  }
+  test {
+    java {
+      srcDir 'test'
     }
   }
 }

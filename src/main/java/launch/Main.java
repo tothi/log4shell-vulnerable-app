@@ -13,6 +13,7 @@ public class Main {
     private static final int PORT = 8888;
 
     public static void main(String[] args) throws Exception {
+	System.setProperty("log4j2.formatMsgNoLookups", "true");
 	String contextPath = "/app";
 	String appBase = ".";
         Tomcat tomcat = new Tomcat();
