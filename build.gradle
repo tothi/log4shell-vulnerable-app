@@ -17,6 +17,8 @@ dependencies {
   if (project.gradle.startParameter.taskNames.first().contains("shadow")) {
     implementation 'org.apache.tomcat.embed:tomcat-embed-jasper:8.5.75'
   }
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.apache.logging.log4j:log4j-core:2.14.1'
 }
 
 gretty {
@@ -27,12 +29,24 @@ gretty {
 sourceSets {
   main {
     java {
-      srcDir 'src'
+      srcDir 'src/main/java'
       if (!project.gradle.startParameter.taskNames.first().contains("shadow")) {
         exclude '**/launch/**'
       }
     }
   }
+  test {
+    java {
+      srcDir 'src/test/java'
+    }
+    resources {
+      srcDir 'src/test/resources'
+    }
+  }
+}
+
+processTestResources {
+  duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 jar {
