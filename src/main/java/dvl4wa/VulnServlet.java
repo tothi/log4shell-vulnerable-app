@@ -19,9 +19,7 @@ public class VulnServlet extends HttpServlet {
       Writer writer = res.getWriter();
       if(headers.containsKey("x-log")) {
         writer.write("Logging to console using vulnerable log4j2!\n");
-        String raw = headers.get("x-log");
-        String safe = (raw == null) ? "" : raw.replace("${", "$\\{");
-        logger.info("x-log header: {}", safe);
+        logger.info("x-log header: {}", sanitizeForLog(headers.get("x-log")));
       } else {
         writer.write("Hello world\n");
       }
@@ -29,6 +27,11 @@ public class VulnServlet extends HttpServlet {
     } catch(Exception e) {
       throw new ServletException(e.getMessage(), e);
     }
+  }
+
+  // Neutralize log4j lookup syntax (${...}) so payloads like ${jndi:...} are never evaluated.
+  static String sanitizeForLog(String raw) {
+    return (raw == null) ? "" : raw.replace("${", "$\\{");
   }
 }
 
