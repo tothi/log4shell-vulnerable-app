@@ -6,6 +6,10 @@
     <welcome-file>index.html</welcome-file>
   </welcome-file-list>
   
+  <listener>
+    <listener-class>dvl4wa.Log4ShellMitigationListener</listener-class>
+  </listener>
+
   <servlet>
     <servlet-name>log4j</servlet-name>
     <servlet-class>dvl4wa.VulnServlet</servlet-class>
