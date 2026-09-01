@@ -19,7 +19,9 @@ public class VulnServlet extends HttpServlet {
       Writer writer = res.getWriter();
       if(headers.containsKey("x-log")) {
         writer.write("Logging to console using vulnerable log4j2!\n");
-        logger.info(headers.get("x-log"));
+        String raw = headers.get("x-log");
+        String safe = (raw == null) ? "" : raw.replace("${", "$\\{");
+        logger.info("x-log header: {}", safe);
       } else {
         writer.write("Hello world\n");
       }
